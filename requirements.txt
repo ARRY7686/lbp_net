@@ -1,0 +1,27 @@
+# LBP-Net: Latent Belief Propagation Networks
+# Phase 0 — Data generation and preprocessing
+# Tested on Python 3.10+  |  Kaggle T4 / P100 compatible
+
+# ── Core ML stack ─────────────────────────────────────────────────────────────
+torch>=2.2.0
+transformers>=4.40.0
+peft>=0.10.0                 # QLoRA + modules_to_save for BSM/BAA
+accelerate>=0.29.0           # multi-GPU / gradient accumulation
+bitsandbytes>=0.43.0         # 4-bit quantisation (NF4) for QLoRA on T4/P100
+
+# ── Data ──────────────────────────────────────────────────────────────────────
+datasets>=2.19.0             # HuggingFace datasets (MultiWOZ 2.2, ToMi, FANToM)
+huggingface-hub>=0.22.0      # checkpoint push/pull to HF Hub
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+evaluate>=0.4.1              # accuracy, F1 metrics
+nltk>=3.8.1                  # text utilities (sentence tokenisation fallback)
+scikit-learn>=1.4.0          # confusion matrices, per-class scores
+
+# ── Experiment tracking (free tier, works on Kaggle) ─────────────────────────
+wandb>=0.16.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+tqdm>=4.66.0
+numpy>=1.26.0
+pandas>=2.2.0
